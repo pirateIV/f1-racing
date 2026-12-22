@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <body data-mode="home" class="boot">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="brand" viewBox="0 0 174 32">
+      <path fill="currentColor" d="M0 30 24 2h12L12 30zm17 0L38 5l10 25H36l-2.7-8.5-6.7 8.5z"></path>
+      <g fill="currentColor" fill-rule="evenodd" transform="matrix(1 0 -.245 1 61 0)">
+        <path d="M0 28 10 4H23L33 28H23.5l-1.4-4.2H10.5L9 28zm12.7-10.5h7.1l-3.5-9.2zM35 28V4H56q8 0 8 8.8t-8 8.8H44V28zm9-13H54q2 0 2-2.35t-2-2.35H44zM67 28V4h25v6.3H75.7v2.65H91v5.65H75.7v3.1H92V28zM93 28l11-12.1L94 4h10.7l5.3 6.78L115.5 4H126l-10.2 11.8L126.8 28h-11.2l-5.8-7.1-6 7.1z" transform="scale(.91 1)"></path>
+      </g>
+    </symbol>
+    <symbol id="bolt" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M14 1 4 14h6l-1 9 11-14h-7z"></path></symbol>
+    <symbol id="flag" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M1 3h22v18H1zM2 4v4h5V4zm10 0v4h5V4zm5 4v4h5V8zM7 8v4h5V8zm-5 4v4h5v-4zm10 0v4h5v-4zm5 4v4h5v-4zM7 16v4h5v-4z" fill-rule="evenodd"></path></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6.5-6.5L19 12l-6.5 6.5"></path></symbol>
+    <symbol id="full" viewBox="0 0 24 24"><path d="M8.5 4H4v4.5M15.5 4H20v4.5M4 15.5V20h4.5M20 15.5V20h-4.5"></path></symbol>
+    <symbol id="reduce" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"></path></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7.7 4.55Q6 3.54 6 5.7v12.6q0 2.18 1.7 1.15l11.04-6.27q1.95-1.18 0-2.36z"></path></symbol>
+    <symbol id="ico-pause" viewBox="0 0 24 24"><path stroke-width="3.6" d="M8.5 5v14m7-14v14"></path></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"></path></symbol>
+    <symbol id="still-camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4q1 0 1 1v11q0 1-1 1H3q-1 0-1-1V8q0-1 1-1Z"></path><circle cx="12" cy="13" r="4"></circle><path d="M18.65 9.75h.1"></path></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12M7.25 10.5 12 15.25l4.75-4.75M4 16v4h16v-4"></path></symbol>
+    <symbol id="ico-camera" viewBox="0 0 24 24"><path d="M3 7h4l1.5-2.5h7L17 7h4a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"></path><circle cx="12" cy="12.5" r="3.7"></circle></symbol>
+    <symbol id="restart" viewBox="0 0 24 24"><path d="M4.2 9a8.1 8.1 0 1 1 .4 7.3M4 3.6v6h6"></path></symbol>
+  </svg>
+  <main>
+    <picture class="backdrop" aria-hidden="true">
+      <source media="(max-aspect-ratio:13/20)" srcset="/assets/portrait.jpg">
+      <source media="(max-aspect-ratio:21/20)" srcset="/assets/tablet.jpg">
+      <source media="(min-aspect-ratio:21/10)" srcset="/assets/panorama.jpg">
+      <img alt="" fetchpriority="high" src="/assets/crossing.jpg">
+    </picture>
+    <canvas id="track" aria-label="Live view of the San Francisco Grand Prix"></canvas>
+    <div id="shade"></div>
+    <header>
+      <a class="brand" aria-label="Apex home" href="#home"><svg aria-hidden="true"><use href="#brand"></use></svg></a>
+      <div class="race-only leaderboard"><div class="place"><span id="pos">6</span><em>/ 6</em></div><div><span class="micro">Position</span><strong id="lap">Lap 1 / 1</strong></div></div>
+      <div class="tools">
+        <button class="circle race-only" id="camera" title="Change camera (C)" aria-label="Change camera"><svg><use href="#ico-camera"></use></svg></button>
+        <button id="sound" aria-label="Sound" aria-pressed="false" title="Toggle sound (M)">
+          <span class="wave"><b></b><b></b><b></b><b></b><b></b></span>
+          <span class="soundLabel">Sound off</span>
+        </button>
+        <button class="circle" id="fullscreen" title="Enter full screen (F)" aria-label="Enter full screen"><svg><use href="#full"></use></svg></button>
+        <button class="circle race-only" id="pause" title="Pause (P)" aria-label="Pause race"><svg><use href="#ico-pause"></use></svg></button>
+      </div>
+    </header>
+    <section id="home" aria-labelledby="title">
+      <div class="copy">
+        <div class="eyebrow"><i class="slashes"></i>Formula 1<span class="divider"></span>2086</div>
+        <h1 id="title"><span>San</span> <span>Francisco</span></h1>
+        <div class="actions">
+          <button id="start" class="primary">Start race<svg><use href="#arrow"></use></svg></button>
+          <button id="trailer"><svg><use href="#play"></use></svg>Watch trailer<span class="time">0:30</span></button>
+        </div>
+      </div>
+      <nav class="shots" aria-label="Preview scenes">
+        <div class="location" aria-live="polite"><span id="sceneNumber">01</span><i></i><span id="sceneName">Golden Gate</span></div>
+        <button class="circle" id="previous" aria-label="Previous scene"><svg class="flip"><use href="#arrow"></use></svg></button>
+        <button class="circle" id="next" aria-label="Next scene"><svg><use href="#arrow"></use></svg></button>
+      </nav>
+    </section>
+    <section id="hud" class="race-only" aria-label="Race telemetry">
+      <div id="timer"><span id="elapsed">0:00.000</span><div id="progress"><i></i></div></div>
+      <div id="count" aria-live="assertive"></div>
+      <div id="map">
+        <svg id="outline" viewBox="-78 -1214 1264 2140" aria-label="Track map" role="img">
+          <g><path id="routeShadow"></path><path id="route"></path><path id="completed"></path>
+          <g id="dots"></g></g>
+        </svg>
+        <div class="micro" id="sectorName">Golden Gate</div>
+      </div>
+      <div id="instruments">
+        <div class="digital"><span id="gear">3</span><span id="speed">123</span><span class="unit micro">km/h</span></div>
+        <div class="charge"><i></i></div>
+        <div class="micro boostText"><svg><use href="#bolt"></use></svg><span id="boostStatus">Boost</span><span id="power">100%</span></div>
+      </div>
+      <div class="tips">
+        <span><kbd>←</kbd><kbd>→</kbd>Steer</span>
+        <span><kbd>↓</kbd>Brake</span>
+        <span><kbd>Space</kbd>Boost</span>
+        <span><kbd>C</kbd>Camera</span>
+        <span class="hideHint"><kbd>H</kbd>Hide HUD</span>
+        <span class="padHint"><kbd>LS</kbd>Steer</span>
+        <span class="padHint"><kbd data-pad-key="4">LT</kbd>Brake</span>
+        <span class="padHint"><kbd data-pad-key="5">RT</kbd>Boost</span>
+        <span class="padHint"><kbd data-pad-key="2">X</kbd>Camera</span>
+        <span class="padHint"><kbd data-pad-key="3">Y</kbd>Photo</span>
+      </div>
+    </section>
+    <section id="touch" class="race-only" aria-label="Driving controls">
+      <div>
+        <button class="circle" aria-label="Steer left" data-key="ArrowLeft"><svg class="flip"><use href="#arrow"></use></svg></button>
+        <button class="circle" aria-label="Steer right" data-key="ArrowRight"><svg><use href="#arrow"></use></svg></button>
+      </div>
+      <div>
+        <button class="circle" aria-label="Brake" data-key="ArrowDown"><svg class="brake"><use href="#arrow"></use></svg></button>
+        <button class="circle" aria-label="Boost" data-key="Space"><svg class="bolt"><use href="#bolt"></use></svg></button>
+      </div>
+    </section>
+    <div id="replay" class="race-only">
+      <button class="circle" id="replayToggle" aria-label="Pause replay"><svg><use href="#ico-pause"></use></svg></button>
+      <span id="replayTime">0:00</span>
+      <input type="range" min="0" max="100" value="0" step=".01" aria-label="Seek replay" id="timeline">
+      <span id="duration"></span>
+      <button id="rate">1×</button>
+      <button class="circle" id="replayPhoto" title="Photo mode (V)" aria-label="Photo mode"><svg><use href="#still-camera"></use></svg></button>
+    </div>
+    <section id="photo" aria-label="Photo mode" hidden="">
+      <div class="photoHeader">
+        <div><div class="eyebrow"><i class="slashes"></i>Photo mode</div><span id="photoStamp"></span></div>
+        <button id="closePhoto" class="circle" title="Leave photo mode (Esc)" aria-label="Leave photo mode"><svg><use href="#close"></use></svg></button>
+      </div>
+      <div class="photoConsole">
+        <p class="photoHint">Drag to orbit <span>·</span> Scroll to zoom</p>
+        <div class="photoBar">
+          <div class="photoKnobs">
+            <label>Lens<output id="lensText" for="focal"></output><input id="focal" type="range" min="18" max="90" step="1" value="45"></label>
+            <label>Aperture<output id="fStopText" for="fStop"></output><input id="fStop" type="range" min="0" max="7" step="1" value="2"></label>
+            <label>Shutter<output id="shutterText" for="shutter"></output><input id="shutter" type="range" min="0" max="7" step="1" value="2"></label>
+            <label>Exposure<output id="evText" for="ev"></output><input id="ev" type="range" min="-1.5" max="1.5" step=".1" value="0"></label>
+          </div>
+          <div class="photoActions">
+            <button class="circle" id="resetPhoto" title="Reset camera (R)" aria-label="Reset camera"><svg><use href="#restart"></use></svg></button>
+            <button class="primary" id="savePhoto" aria-label="Save photo"><svg><use href="#save"></use></svg><span>Save photo</span></button>
+          </div>
+        </div>
+      </div>
+      <div id="flash"></div>
+    </section>
+    <div id="status" role="status"></div>
+    <div id="curtain"></div>
+    <dialog id="menu" aria-labelledby="menuTitle">
+      <svg class="finishMark" aria-hidden="true" viewBox="0 0 174 32"><use href="#brand"></use></svg>
+      <div class="panel">
+        <div class="eyebrow"><i class="slashes"></i><span id="menuEyebrow">San Francisco 2086</span></div>
+        <h2 id="menuTitle">Race paused</h2>
+        <div id="results">
+          <div><label>Race time</label><strong id="resultTime"></strong></div>
+          <div><label>Personal best</label><strong id="record"></strong></div>
+          <div><label>Passes</label><strong id="passes"></strong></div>
+        </div>
+        <div class="guide">
+          <p class="manual">Auto throttle is on. Steer around rivals and use boost on the straights. Release boost to recharge.</p>
+          <div class="guideRow"><span>Steer</span><span><kbd>A</kbd><kbd>D</kbd><i>or</i><kbd>←</kbd><kbd>→</kbd></span></div>
+          <div class="guideRow"><span>Boost</span><span><kbd>Space</kbd><i>or</i><kbd>↑</kbd></span></div>
+          <div class="guideRow"><span>Brake</span><span><kbd>S</kbd><i>or</i><kbd>↓</kbd></span></div>
+          <div class="guideRow"><span>Orbit camera</span><span>Drag to look around</span></div>
+        </div>
+        <div class="selector"><span>Camera</span><select aria-label="Camera angle" id="viewSelect"></select></div>
+        <div class="selector"><span>Graphics</span><select aria-label="Rendering quality" id="quality">
+          <option value="auto">Adaptive</option><option value="eco">Performance</option><option value="high">High</option>
+        </select></div>
+        <div class="selector"><span>Sound</span><select aria-label="Sound mix" id="mix">
+          <option value="off">Off</option><option value="cinematic">Cinematic</option><option value="engines">Engines only</option><option value="score">Music only</option>
+        </select></div>
+        <button id="takePhoto" title="Photo mode (V)"><svg><use href="#still-camera"></use></svg>Photo mode<kbd>V</kbd></button>
+        <div class="menuActions">
+          <button class="primary" id="resume"><span>Resume</span><svg><use href="#arrow"></use></svg></button>
+          <button id="again"><svg><use href="#restart"></use></svg>Restart</button>
+          <button id="exit">Home</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="film" aria-label="APEX cinematic trailer">
+      <video id="movie" controls="" playsinline="" preload="none" aria-label="APEX San Francisco 2086. Thirty-second racing film."></video>
+      <button id="filmClose" class="circle" aria-label="Close trailer"><svg><use href="#close"></use></svg></button>
+    </dialog>
+    <div id="fallback" hidden="">The live race needs WebGL 2. The trailer is available here.</div>
+    <noscript>Turn on JavaScript for the live race or <a href="assets/APEX.mp4">watch the trailer</a>.</noscript>
+  </main>
+
+
+</body>
+    
+    <script type="module" src="./src/main.js"></script>
+</body>
+</html>
